@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Management Tool</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            margin-top:50px;
+        }
+
+        input{
+            padding:10px;
+            margin:5px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin:5px;
+            cursor:pointer;
+        }
+
+        #projectSection{
+            display:none;
+        }
+
+        ul{
+            list-style-type:none;
+        }
+
+        li{
+            background:#f2f2f2;
+            padding:10px;
+            margin:5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Project Management Tool</h1>
+
+    <div id="registerSection">
+        <h2>Register</h2>
+
+        <input type="text" id="regUser" placeholder="Username"><br>
+        <input type="password" id="regPass" placeholder="Password"><br>
+
+        <button onclick="register()">Register</button>
+    </div>
+
+    <hr>
+
+    <div id="loginSection">
+        <h2>Login</h2>
+
+        <input type="text" id="loginUser" placeholder="Username"><br>
+        <input type="password" id="loginPass" placeholder="Password"><br>
+
+        <button onclick="login()">Login</button>
+    </div>
+
+    <hr>
+
+    <div id="projectSection">
+        <h2>Welcome User</h2>
+
+        <input type="text" id="task" placeholder="Enter Task">
+
+        <button onclick="addTask()">Add Task</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+<script>
+
+function register(){
+
+    let user =
+    document.getElementById("regUser").value;
+
+    let pass =
+    document.getElementById("regPass").value;
+
+    localStorage.setItem("user",user);
+    localStorage.setItem("pass",pass);
+
+    alert("Registration Successful");
+}
+
+function login(){
+
+    let storedUser =
+    localStorage.getItem("user");
+
+    let storedPass =
+    localStorage.getItem("pass");
+
+    let user =
+    document.getElementById("loginUser").value;
+
+    let pass =
+    document.getElementById("loginPass").value;
+
+    if(user===storedUser && pass===storedPass){
+
+        alert("Login Successful");
+
+        document.getElementById("projectSection")
+        .style.display="block";
+
+    }
+    else{
+
+        alert("Invalid Username or Password");
+    }
+}
+
+function addTask(){
+
+    let task =
+    document.getElementById("task").value;
+
+    let li =
+    document.createElement("li");
+
+    li.innerText = task + " - Pending";
+
+    document.getElementById("taskList")
+    .appendChild(li);
+
+    document.getElementById("task").value="";
+}
+
+</script>
+
+</body>
+</html>
